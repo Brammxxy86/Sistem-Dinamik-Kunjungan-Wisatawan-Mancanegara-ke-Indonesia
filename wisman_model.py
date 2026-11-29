@@ -10,7 +10,6 @@ P_AWAL = [0.05, 0.50, 0.10, 0.05, 0.15, 20.0, 5.0, 0.5]
 BATAS_BAWAH = [1e-3, 0.02, 0.0, 0.002, 0.01, 2.0, 0.5, 0.0]
 BATAS_ATAS = [2.0, 3.0, 2.0, 0.5, 1.0, 80.0, 40.0, 2.0]
 
-# DATA DEMO (total tahunan, juta orang, dibagi rata per bulan). Hanya untuk uji kode.
 _DEMO = {2018: 15.81, 2019: 16.11, 2020: 4.02, 2021: 1.56, 2022: 5.89, 2023: 11.68, 2024: 13.89}
 
 
@@ -45,7 +44,7 @@ def muat_data(sumber=None):
     Mengembalikan (DataFrame, is_demo)."""
     if sumber is None:
         return data_demo(), True
-    if isinstance(sumber, (list, tuple)):          # beberapa file (mis. satu per tahun)
+    if isinstance(sumber, (list, tuple)):
         raw = pd.concat([pd.read_csv(f, sep=None, engine="python") for f in sumber], ignore_index=True)
     else:
         raw = pd.read_csv(sumber, sep=None, engine="python")
@@ -130,10 +129,6 @@ def skenario(par, T, naik_promo=1.5, geser=-6, mulai_promo="2022-01"):
     }
 
 
-# ---------- MODE TAHUNAN (jika data bulanan tidak tersedia) ----------
-# Total tahunan wisman (juta), semua pintu masuk. Sumber: BPS via Kemenpar/Bank Indonesia,
-# dikompilasi di globaltourismstatistics.com (dibaca Nov 2026). 2022 dan 2024 = angka revisi.
-# 2018 (15.81) belum diverifikasi di sumber itu: cek ulang ke BPS. 2025 = sementara (provisional).
 TAHUNAN = {2018: 15.81, 2019: 16.11, 2020: 4.02, 2021: 1.56, 2022: 5.89,
            2023: 11.68, 2024: 13.89, 2025: 15.39}
 K_TETAP, EPS_TETAP = 30.0, 0.5
