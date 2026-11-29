@@ -14,7 +14,11 @@ with st.sidebar:
     st.header("Skenario")
     naik = st.slider("Kenaikan promosi (x baseline)", 1.0, 3.0, 1.5, 0.1)
     geser = st.slider("Percepatan pembukaan pintu masuk (bulan)", 0, 12, 6)
-    split_thn = st.selectbox("Mulai data uji (validasi)", [2022, 2023, 2024], index=1)
+    if up is not None:
+        split_thn = st.selectbox("Mulai data uji (validasi)", [2022, 2023, 2024], index=1)
+    else:
+        split_thn = 2024
+        st.caption("Mode tahunan: data uji tetap 2024-2025.")
 
 tahunan = up is None
 if tahunan:
